@@ -1,6 +1,6 @@
 /* BiblioCiné - service worker : cache des ressources statiques.
    Incrémentez CACHE à chaque publication pour forcer la mise à jour. */
-const CACHE = "bibliocine-v2";
+const CACHE = "bibliocine-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {

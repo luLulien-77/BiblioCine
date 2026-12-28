@@ -398,7 +398,16 @@ function PlatformDot({ p, size = "h-6 w-6", title }) {
 function Modal({ open, onClose, children, wide }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+      style={{
+        paddingTop: "calc(0.75rem + env(safe-area-inset-top))",
+        paddingLeft: "calc(0.75rem + env(safe-area-inset-left))",
+        paddingRight: "calc(0.75rem + env(safe-area-inset-right))",
+        paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))",
+      }}
+      onClick={onClose}
+    >
       <div
         className={`w-full ${wide ? "max-w-4xl" : "max-w-2xl"} rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl`}
         onClick={(e) => e.stopPropagation()}
